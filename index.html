@@ -18,7 +18,7 @@
  --card:light-dark(#ffffff,#1a1c20);--shadow:light-dark(rgba(0,0,0,.28),rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}html{scroll-behavior:auto}
+html,body{margin:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,20px)}
@@ -30,7 +30,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 .pin{position:relative}
-.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .wms,.track{position:absolute;inset:0;pointer-events:none}
 .wm{position:absolute;top:8%;font-weight:700;line-height:.86;color:var(--wm);letter-spacing:-.03em;text-align:center;white-space:nowrap;translate:-50% 0;will-change:transform,opacity}
 .slide{position:absolute;bottom:15%;will-change:transform}
@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32p
   <button id="prev" aria-label="Previous machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="next" aria-label="Next machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
-  <div class="hint" id="hint"><span>Scroll to explore</span><i></i></div>
+  <div class="hint" id="hint"><span>Drag to explore</span><i></i></div>
 </section></div>
 <div class="cur" id="cur">Drag</div>
 
@@ -166,33 +166,16 @@ $('qm').innerHTML=M.map(m=>`<option>${m.nm}</option>`).join('')+'<option>Somethi
 const slides=[...track.children],marks=[...wms.children],bars=[...prog.querySelectorAll('i')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- smooth scroll engine (Lenis-style) ---------- */
-let curY=scrollY,tgtY=scrollY,lastSet=scrollY,damp=9,idle,p=0,vel=0,sw=800,mw=700,cx=600,step=700,pinTop=0,active=-1,drag=false,lx=0,lt=0,v=0,touching=false;
-const pin=$('pin'),hint=$('hint');
+/* ---------- sideways carousel engine ---------- */
+let st0=0,p=0,tgt=0,vel=0,damp=7,sw=800,mw=700,cx=600,active=-1,drag=false,lx=0,ly=0,lt=0,v=0,sx=0,sy=0,dir=0,idle,used=false;
+const hint=$('hint');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const maxY=()=>document.documentElement.scrollHeight-innerHeight;
-const yFor=i=>pinTop+clamp(i,0,n-1)*step;
-const spFrom=y=>clamp((y-pinTop)/step,0,n-1);
-
 function size(){const W=innerWidth,H=innerHeight,mob=W<760;mw=mob?W*.9:Math.min(W*.6,980);sw=mob?W*.9:mw*1.06;cx=mob?W*.5:W*.56;
  const mh=mob?Math.min(W*.78,H*.4):Math.min(mw*.62,H*.6);slides.forEach(s=>{s.style.width=mw+'px';s.style.height=mh+'px';s.style.left=(cx-mw/2)+'px'});
- const fz=mob?W*.27:Math.min(sw*.24,H*.28);marks.forEach(m=>{m.style.fontSize=fz+'px';m.style.left=(cx+(mob?0:sw*.07))+'px';m.style.top=(mob?H*.36:H*.16)+'px'});
- step=H*.9;pin.style.height=(H+(n-1)*step)+'px';pinTop=pin.getBoundingClientRect().top+scrollY;curY=tgtY=lastSet=scrollY}
+ const fz=mob?W*.27:Math.min(sw*.24,H*.28);marks.forEach(m=>{m.style.fontSize=fz+'px';m.style.left=(cx+(mob?0:sw*.07))+'px';m.style.top=(mob?H*.36:H*.16)+'px'})}
 addEventListener('resize',size);
-
-function setTarget(y,d=9){tgtY=clamp(y,0,maxY());damp=d}
-let anchor=null;
-function scheduleSnap(){if(anchor===null)anchor=Math.round((curY-pinTop)/step);clearTimeout(idle);idle=setTimeout(()=>{const a0=anchor;anchor=null;if(drag||touching)return;const raw=(tgtY-pinTop)/step;
- if(raw>.01&&raw<n-1-.01){const t=raw>a0?Math.ceil(raw-.1):Math.floor(raw+.1);setTarget(yFor(t),4.2)}},150)}
-addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();
- let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)&&e.target.closest&&e.target.closest('.stage')?e.deltaX:e.deltaY;
- if(e.deltaMode===1)d*=32;else if(e.deltaMode===2)d*=innerHeight;
- setTarget(tgtY+clamp(d,-180,180),9);scheduleSnap()},{passive:false});
-addEventListener('scroll',()=>{if(Math.abs(scrollY-lastSet)>2){curY=tgtY=lastSet=scrollY;if(!touching)scheduleSnap()}curCheck()},{passive:true});
-addEventListener('touchstart',()=>{touching=true;clearTimeout(idle)},{passive:true});
-addEventListener('touchend',()=>{touching=false;curY=tgtY=scrollY;scheduleSnap()},{passive:true});
-const go=i=>setTarget(yFor(i),4.6);
-
+const go=i=>{tgt=i;damp=5.5;used=true};
+const near=()=>Math.round(tgt);
 /* ---------- copy: one set per machine, scrubbed by scroll ---------- */
 info.innerHTML=M.map((m,i)=>`<div class="set" aria-hidden="true"><span class="ln nm">${m.nm}</span><span class="ln tg">${m.tg}</span><span class="ln pr">${m.pr}</span><a class="ln go" href="#quote" data-i="${i}" tabindex="-1">Discover <svg viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('');
 const sets=[...info.children].map(el=>({el,lines:[...el.children]}));
@@ -210,44 +193,42 @@ function render(){
   const st=sets[i];const o=clamp(1-ad*2.3,0,1);
   st.el.style.visibility=o<=0?'hidden':'visible';
   st.lines.forEach((ln,j)=>{ln.style.opacity=o.toFixed(3);ln.style.transform=`translate3d(${(-d*(46+j*16)).toFixed(2)}px,0,0)`})});
- hint.style.opacity=Math.max(0,1-p*3);
+ hint.style.opacity=used?0:1;
  marks[0].style.transform=`translate3d(${(-sv*26).toFixed(2)}px,0,0) scale(${(1-Math.abs(sv)*.035).toFixed(4)})`;
  const a=((Math.round(p)%n)+n)%n;if(a!==active){if(active>=0){sets[active].el.setAttribute('aria-hidden','true');sets[active].lines[3].tabIndex=-1}
   active=a;sets[a].el.removeAttribute('aria-hidden');sets[a].lines[3].tabIndex=0}}
 
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(!touching&&Math.abs(tgtY-curY)>.3){curY+=(tgtY-curY)*(1-Math.exp(-damp*dt));if(Math.abs(tgtY-curY)<.3)curY=tgtY;lastSet=Math.round(curY);scrollTo(0,curY)}
- const sp=spFrom(touching?scrollY:curY);
- const np=reduce?sp:p+(sp-p)*(1-Math.exp(-16*dt));
- vel+=(((np-p)/Math.max(dt,.001))-vel)*(1-Math.exp(-10*dt));p=Math.abs(sp-np)<1e-4?sp:np;
+ const np=reduce?tgt:p+(tgt-p)*(1-Math.exp(-(drag?22:damp)*dt));
+ vel+=(((np-p)/Math.max(dt,.001))-vel)*(1-Math.exp(-10*dt));p=Math.abs(tgt-np)<1e-4?tgt:np;
  render();requestAnimationFrame(tick)}
 
-/* ---------- drag sideways ---------- */
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||e.pointerType==='touch')return;drag=true;lx=e.clientX;lt=performance.now();v=0;stage.setPointerCapture(e.pointerId);cur.classList.add('down')});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-lx,dt=Math.max(1,now-lt);
- setTarget(clamp(tgtY-dx/sw*1.1*step,pinTop,yFor(n-1)),14);v=v*.6+(-dx/sw/dt*16)*.4;lx=e.clientX;lt=now});
-const end=()=>{if(!drag)return;drag=false;cur.classList.remove('down');const raw=(tgtY-pinTop)/step,b=Math.round(raw);go(clamp(Math.round(raw+v*10),b-1,b+1))};
+/* ---------- drag / swipe ---------- */
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;drag=true;st0=Math.round(tgt);dir=e.pointerType==='touch'?0:1;sx=lx=e.clientX;sy=ly=e.clientY;lt=performance.now();v=0;
+ if(dir)stage.setPointerCapture(e.pointerId);cur.classList.add('down')});
+stage.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!dir){const ax=Math.abs(e.clientX-sx),ay=Math.abs(e.clientY-sy);if(ax<8&&ay<8)return;if(ay>ax){drag=false;cur.classList.remove('down');return}dir=1;stage.setPointerCapture(e.pointerId);lx=e.clientX}
+ const now=performance.now(),dx=e.clientX-lx,dt=Math.max(1,now-lt);tgt-=dx/sw*1.1;v=v*.6+(-dx/sw/dt*16)*.4;lx=e.clientX;lt=now;used=true});
+const end=()=>{if(!drag)return;drag=false;cur.classList.remove('down');if(!dir)return;const moved=tgt-st0;let t=Math.round(tgt+v*9);if(Math.abs(moved)>.12&&t===st0)t=st0+Math.sign(moved);tgt=clamp(t,st0-1,st0+1);damp=6.5};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
-$('prev').onclick=()=>go(Math.round(spFrom(tgtY))-1);$('next').onclick=()=>go(Math.round(spFrom(tgtY))+1);
-prog.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i));
-addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;const r=Math.round(spFrom(tgtY));
- if(e.key==='ArrowRight'){e.preventDefault();go(r+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(r-1)}
- if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();setTarget(tgtY+innerHeight*.85,6);scheduleSnap()}
- if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();setTarget(tgtY-innerHeight*.85,6);scheduleSnap()}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
- setTarget(a.getAttribute('href')==='#top'?0:t.getBoundingClientRect().top+scrollY-60,5)});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();tgt+=e.deltaX/sw*.9;damp=12;used=true;
+ clearTimeout(idle);idle=setTimeout(()=>{tgt=Math.round(tgt);damp=6},140)},{passive:false});
+$('prev').onclick=()=>go(near()-1);$('next').onclick=()=>go(near()+1);
+prog.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const c=near(),cm=((c%n)+n)%n;let d=i-cm;if(d>n/2)d-=n;if(d<-n/2)d+=n;go(c+d)});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();go(near()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(near()-1)}});
 size();
 const cur=$('cur');let mx=-100,my=-100,qx=-100,qy=-100;
 function curCheck(){const el=document.elementFromPoint(mx,my);cur.classList.toggle('on',!!(el&&el.closest('.stage')&&!el.closest('a,button,header')))}
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const over=e.target.closest&&e.target.closest('.stage')&&!e.target.closest('a,button,header');cur.classList.toggle('on',!!over)});
 document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+addEventListener('scroll',curCheck,{passive:true});
 (function follow(){qx+=(mx-qx)*.18;qy+=(my-qy)*.18;cur.style.transform=`translate3d(${qx}px,${qy}px,0)`;requestAnimationFrame(follow)})();
 
 const t=new Date();$('qd').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
 $('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Ready team.`});
 
-p=spFrom(scrollY);render();requestAnimationFrame(tick);
+render();requestAnimationFrame(tick);
 }
 </script>
 </body>
