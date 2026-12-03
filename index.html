@@ -12,11 +12,8 @@
    PICTURE: large side-profile machines, neighbours peeking, giant letter behind
    COLOUR and TYPE: warm grey floor, machine yellow, one orange accent; Inter Tight
    LAYOUT: copy top-left, machine centre-right, progress bottom-left, quote band below */
-:root{color-scheme:light dark;
- --bg:light-dark(#efefed,#121316);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#8b8b8b,#8d9096);
- --wm:light-dark(#ffffff,#1a1c20);--line:light-dark(#cfcfcc,#33363c);--acc:#ff6a13;
- --card:light-dark(#ffffff,#1a1c20);--shadow:light-dark(rgba(0,0,0,.28),rgba(0,0,0,.7))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#07080a;--ink:#ffffff;--mut:#9a9da3;--wm:#15181c;--line:#2a2d33;--acc:#c6ff00;--card:#111317;--shadow:rgba(0,0,0,.85)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -26,7 +23,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;background:color-mix(in sr
 .logo svg{width:26px;height:26px}
 nav{display:flex;gap:28px;align-items:center;font-size:14px}
 nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font-weight:500;text-decoration:none;border:0;font:500 15px "Inter Tight",sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:#07080a!important;font-weight:500;text-decoration:none;border:0;font:500 15px "Inter Tight",sans-serif;cursor:pointer}
 .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 .pin{position:relative}
@@ -37,7 +34,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .slide img{position:absolute;left:50%;bottom:0;max-width:100%;max-height:100%;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;-webkit-user-drag:none}
 .slide{transform-origin:50% 100%;backface-visibility:hidden}
 .slide img{will-change:transform}
-.slide::after{transform:scaleX(var(--sh,1));content:"";position:absolute;left:6%;right:6%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,var(--shadow),transparent);z-index:-1;filter:blur(4px)}
+.slide::after{transform:scaleX(var(--sh,1));content:"";position:absolute;left:6%;right:6%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.13),rgba(198,255,0,.04) 60%,transparent);z-index:-1;filter:blur(6px)}
 
 .info{position:absolute;z-index:5;left:max(7.5vw,20px);top:max(15vh,100px);width:min(420px,80vw);height:220px}
 .info .set{position:absolute;top:0;left:0;width:100%}
@@ -61,7 +58,7 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 .hint i{display:block;width:1px;height:42px;background:var(--line);position:relative;overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:drop 1.8s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes drop{to{top:100%}}
-.cur{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:500;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s,scale .25s;will-change:transform}
+.cur{position:fixed;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--acc);color:#07080a;display:grid;place-items:center;font-size:13px;font-weight:500;pointer-events:none;z-index:50;opacity:0;transition:opacity .25s,scale .25s;will-change:transform}
 .cur.on{opacity:1}.cur.down{scale:.82}
 @media (pointer:coarse){.cur{display:none}.stage{cursor:auto}}
 
@@ -75,7 +72,7 @@ form{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,36px);disp
 label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 label.full{grid-column:1/-1}
 input,select{font:16px "Inter Tight",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px;width:100%}
-form .btn{grid-column:1/-1;justify-content:center;background:var(--acc);color:#fff!important;min-height:52px;font-size:16px}
+form .btn{grid-column:1/-1;justify-content:center;background:var(--acc);color:#07080a!important;min-height:52px;font-size:16px}
 .ok{grid-column:1/-1;margin:0;font-size:14px;color:var(--ink);min-height:1.4em}
 footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:28px max(7.5vw,20px);font-size:14px;color:var(--mut)}
 
@@ -94,7 +91,7 @@ footer{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32p
 <body>
 <header>
  <a class="logo" href="#top" aria-label="Vahan Ready home">
-  <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#f2b100"/><path d="M6 8l4.5 11h2L17 8h-2.6l-3 7.6L8.6 8z M17.5 15.5h3v3.5h-3z" fill="#141414"/></svg>
+  <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#c6ff00"/><path d="M6 8l4.5 11h2L17 8h-2.6l-3 7.6L8.6 8z M17.5 15.5h3v3.5h-3z" fill="#141414"/></svg>
   Vahan Ready
  </a>
  <nav>
@@ -177,7 +174,7 @@ addEventListener('resize',size);
 const go=i=>{tgt=i;damp=5.5;used=true};
 const near=()=>Math.round(tgt);
 /* ---------- copy: one set per machine, scrubbed by scroll ---------- */
-info.innerHTML=M.map((m,i)=>`<div class="set" aria-hidden="true"><span class="ln nm">${m.nm}</span><span class="ln tg">${m.tg}</span><span class="ln pr">${m.pr}</span><a class="ln go" href="#quote" data-i="${i}" tabindex="-1">Discover <svg viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('');
+info.innerHTML=M.map((m,i)=>`<div class="set" aria-hidden="true"><span class="ln nm">${m.nm}</span><span class="ln tg">${m.tg}</span><span class="ln pr">${m.pr}</span><a class="ln go" href="#quote" data-i="${i}" tabindex="-1">Discover <svg viewBox="0 0 24 24" fill="none" stroke="#c6ff00" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('');
 const sets=[...info.children].map(el=>({el,lines:[...el.children]}));
 info.addEventListener('click',e=>{const a=e.target.closest('.go');if(a)$('qm').selectedIndex=+a.dataset.i});
 
