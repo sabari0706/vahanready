@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vahan Saathi — Heavy Equipment</title>
+<title>Vahan Connect — Heavy Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -152,9 +152,9 @@ footer{font-family:var(--mono);font-size:12px}
 </head>
 <body>
 <header>
- <a class="logo" href="#home" aria-label="Vahan Saathi home">
+ <a class="logo" href="#home" aria-label="Vahan Connect home">
   <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#141414"/><path d="M6 8l4.5 11h2L17 8h-2.6l-3 7.6L8.6 8z M17.5 15.5h3v3.5h-3z" fill="#e3a21a"/></svg>
-  Vahan Saathi
+  Vahan Connect
  </a>
  <nav class="mid"><a href="#fleet" class="on">Fleet</a><a href="#fleet">Rent</a><a href="#quote">Operators</a><a href="#quote">Contact</a></nav>
  <div class="pills"><a href="#quote" class="ghost">List a machine</a><a class="btn" href="#quote">Get a quote</a></div>
@@ -232,7 +232,7 @@ footer{font-family:var(--mono);font-size:12px}
  </div>
 </section>
 <footer>
- <span>© 2026 Vahan Saathi</span>
+ <span>© 2026 Vahan Connect</span>
  <span>Cranes · Excavators · Backhoe loaders · Forklifts · Access platforms</span>
 </footer>
 
@@ -250,7 +250,7 @@ const IMG={mobilecrane:'data:image/webp;base64,UklGRkjVAgBXRUJQVlA4WAoAAAAQAAAAg
 const n=M.length,$=id=>document.getElementById(id);
 const track=$('track'),wms=$('wms'),info=$('info'),prog=$('prog'),stage=document.querySelector('.stage');
 track.innerHTML=M.map(m=>`<div class="slide" aria-hidden="true"><img src="${IMG[m.img]}" alt="${m.nm}" draggable="false" decoding="async"></div>`).join('');
-wms.innerHTML=`<div class="wm" aria-hidden="true">VAHAN<br>SAATHI</div>`;
+wms.innerHTML=`<div class="wm" aria-hidden="true">VAHAN<br>CONNECT</div>`;
 prog.innerHTML=M.map((m,i)=>`<button aria-label="Show ${m.nm}"><span><i></i></span></button>`).join('');
 $('qm').innerHTML=M.map(m=>`<option>${m.nm}</option>`).join('')+'<option>Something else</option>';
 const slides=[...track.children],marks=[...wms.children],bars=[...prog.querySelectorAll('i')];
@@ -262,7 +262,7 @@ const hint=$('hint');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function size(){const W=innerWidth,H=innerHeight,mob=W<760;mw=mob?W*.9:Math.min(W*.6,980);sw=mob?W*.9:mw*1.06;cx=mob?W*.5:W*.56;
  const mh=mob?Math.min(W*.78,H*.4):Math.min(mw*.62,H*.6);slides.forEach(s=>{s.style.width=mw+'px';s.style.height=mh+'px';s.style.left=(cx-mw/2)+'px'});
- const fz=mob?W*.27:Math.min(sw*.24,H*.28);marks.forEach(m=>{m.style.fontSize=fz+'px';m.style.left=(cx+(mob?0:sw*.07))+'px';m.style.top=(mob?H*.36:H*.16)+'px'})}
+ const fz=mob?W*.23:Math.min(sw*.205,H*.26);marks.forEach(m=>{m.style.fontSize=fz+'px';m.style.left=(cx+(mob?0:sw*.07))+'px';m.style.top=(mob?H*.36:H*.16)+'px'})}
 addEventListener('resize',size);
 const go=i=>{tgt=i;damp=5.5;used=true};
 const near=()=>Math.round(tgt);
@@ -316,7 +316,7 @@ addEventListener('scroll',curCheck,{passive:true});
 (function follow(){qx+=(mx-qx)*.18;qy+=(my-qy)*.18;cur.style.transform=`translate3d(${qx}px,${qy}px,0)`;requestAnimationFrame(follow)})();
 
 const t=new Date();$('qd').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-$('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Saathi team.`});
+$('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Connect team.`});
 
 render();requestAnimationFrame(tick);
 }
