@@ -148,6 +148,48 @@ footer{font-family:var(--mono);font-size:12px}
  .cards{height:260px;margin-top:40px}.c1,.c3{display:none}.c2{left:50%;width:min(420px,92%);translate:-50% 0;animation:none}
  .hero h1{font-size:clamp(44px,12vw,64px)}.sub br{display:none}.sub{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hero *,.card{animation:none!important}.c2 .line{stroke-dashoffset:0}}
+
+/* ---- machine detail page ---- */
+.detail{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 max(5.5vw,20px) 80px;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.detail.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+body.lock{overflow:hidden}
+.dtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;padding:16px 0;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dback{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Inter Tight",sans-serif;cursor:pointer}
+.dback svg{width:18px;height:18px}
+.crumb{font:12px var(--mono);color:var(--mut)}
+.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1280px;margin:12px auto 0;min-height:min(70vh,640px)}
+.dlabel{display:inline-flex;align-items:center;gap:8px;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dlabel i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.detail h2{margin:12px 0 0;font:400 clamp(44px,5.6vw,84px)/.98 var(--serif);letter-spacing:-.015em}
+.dtag{margin:10px 0 0;font:italic 400 clamp(22px,2vw,28px)/1.2 var(--serif);color:var(--accd)}
+.dabout{margin:18px 0 0;max-width:52ch;color:#3d3f44;font-size:16.5px}
+.dprice{margin:18px 0 0;font:13px var(--mono);color:var(--mut)}
+.dctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.dctas .btn{cursor:pointer}
+.dpic{position:relative;display:grid;place-items:center;min-height:clamp(260px,46vw,560px)}
+.dglow{position:absolute;inset:8% 4% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,162,26,.28),rgba(227,162,26,.08) 60%,transparent);filter:blur(6px)}
+.dpic img{position:relative;max-width:100%;max-height:min(62vh,560px);object-fit:contain;filter:drop-shadow(0 30px 30px rgba(60,45,10,.18))}
+.detail.open .dpic img{animation:din .9s cubic-bezier(.2,.7,.2,1) both}.detail.open .dtext>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.detail.open .dtext>*:nth-child(2){animation-delay:.05s}.detail.open .dtext>*:nth-child(3){animation-delay:.1s}.detail.open .dtext>*:nth-child(4){animation-delay:.15s}.detail.open .dtext>*:nth-child(5){animation-delay:.2s}.detail.open .dtext>*:nth-child(6){animation-delay:.25s}
+@keyframes din{from{opacity:0;transform:translateX(60px) scale(.96)}to{opacity:1;transform:none}}
+.dfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1280px;margin:28px auto 0}
+.dfact{background:var(--card);border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:18px 18px 16px}
+.dfact span{display:block;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.dfact b{display:block;margin-top:8px;font:400 clamp(19px,1.7vw,24px)/1.15 var(--serif)}
+.dsec{max-width:1280px;margin:52px auto 0}
+.dsec h3{margin:0 0 16px;font:400 clamp(28px,2.6vw,38px)/1 var(--serif)}
+.duses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.duses li{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.dsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dsteps li{background:var(--card);border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:18px;display:grid;gap:6px}
+.dsteps b{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accd)}
+.dmore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dmore a{display:grid;grid-template-rows:150px auto;gap:10px;padding:14px;border-radius:18px;background:var(--card);border:1px solid rgba(0,0,0,.07);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.dmore a:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(60,45,10,.12)}
+.dmore img{width:100%;height:150px;object-fit:contain}
+.dmore span{font:400 22px var(--serif)}.dmore small{display:block;font:11px var(--mono);color:var(--mut);margin-top:2px}
+@media(max-width:900px){.dhero{grid-template-columns:minmax(0,1fr);min-height:0}.dpic{order:-1;min-height:240px}.dfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.dsteps,.dmore{grid-template-columns:minmax(0,1fr)}.dmore a{grid-template-rows:120px auto}.dmore img{height:120px}.crumb{display:none}}
+@media (prefers-reduced-motion:reduce){.detail,.detail.open{transition:none}.detail.open .dpic img,.detail.open .dtext>*{animation:none}}
 </style>
 </head>
 <body>
@@ -231,6 +273,24 @@ footer{font-family:var(--mono);font-size:12px}
   </form>
  </div>
 </section>
+<section class="detail" id="detail" aria-hidden="true" aria-label="Machine details">
+ <div class="dtop"><button class="dback" id="dback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to fleet</button><span class="crumb" id="dcrumb"></span></div>
+ <div class="dhero">
+  <div class="dtext">
+   <span class="dlabel"><i></i><span id="dclass"></span></span>
+   <h2 id="dname"></h2>
+   <p class="dtag" id="dtag"></p>
+   <p class="dabout" id="dabout"></p>
+   <p class="dprice" id="dprice"></p>
+   <div class="dctas"><button class="btn lime" id="dquote" type="button">Get a quote for this machine</button><a class="btn ghostb" href="#fleet" id="dall">All machines</a></div>
+  </div>
+  <div class="dpic"><div class="dglow" aria-hidden="true"></div><img id="dimg" alt=""></div>
+ </div>
+ <div class="dfacts" id="dfacts"></div>
+ <div class="dsec"><h3>Good for</h3><ul class="duses" id="duses"></ul></div>
+ <div class="dsec"><h3>How hiring works</h3><ol class="dsteps"><li><b>Request</b><span>Tell us the job, site location and dates.</span></li><li><b>Match</b><span>We line up a verified machine and send one all-in quote.</span></li><li><b>Deliver</b><span>The machine and a certified operator arrive ready to work.</span></li></ol></div>
+ <div class="dsec"><h3>More machines</h3><div class="dmore" id="dmore"></div></div>
+</section>
 <footer>
  <span>© 2026 Vahan Connect</span>
  <span>Cranes · Excavators · Backhoe loaders · Forklifts · Access platforms</span>
@@ -271,9 +331,9 @@ addEventListener('resize',size);
 const go=i=>{tgt=i;damp=5.5;used=true};
 const near=()=>Math.round(tgt);
 /* ---------- copy: one set per machine, scrubbed by scroll ---------- */
-info.innerHTML=M.map((m,i)=>`<div class="set" aria-hidden="true"><span class="ln nm"><i></i>${m.nm}</span><span class="ln tg">${m.tg}</span><span class="ln pr">${m.pr}</span><a class="ln go" href="#quote" data-i="${i}" tabindex="-1">Discover <svg viewBox="0 0 24 24" fill="none" stroke="#e3a21a" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('');
+info.innerHTML=M.map((m,i)=>`<div class="set" aria-hidden="true"><span class="ln nm"><i></i>${m.nm}</span><span class="ln tg">${m.tg}</span><span class="ln pr">${m.pr}</span><a class="ln go" href="#m-${slug(m)}" data-i="${i}" tabindex="-1">Discover <svg viewBox="0 0 24 24" fill="none" stroke="#e3a21a" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('');
 const sets=[...info.children].map(el=>({el,lines:[...el.children]}));
-info.addEventListener('click',e=>{const a=e.target.closest('.go');if(a)$('qm').selectedIndex=+a.dataset.i});
+
 
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function render(){
@@ -322,6 +382,45 @@ addEventListener('scroll',curCheck,{passive:true});
 const t=new Date();$('qd').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
 $('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Connect team.`});
 
+
+/* ---------- machine detail pages ---------- */
+function slug(m){return m.nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+const D={
+ backhoe:{cls:'Earthmoving',about:'A loader bucket at the front and a digging arm at the back, on wheels that can drive between sites. One machine digs trenches, loads trucks, backfills and clears debris, which is why it is the most common machine on Indian sites.',uses:['Trenching for pipes and cables','Foundation digging','Loading trucks','Backfilling','Site clearing','Road and drain work'],hire:'Hourly · daily · monthly'},
+ komatsu:{cls:'Excavation',about:'A tracked excavator in the 20 tonne class with a full 360° swing. It digs faster and deeper than a backhoe and stays stable on soft or uneven ground.',uses:['Basement and foundation digging','Bulk earthworks','Trenching','Loading tippers','Demolition with breaker'],hire:'Daily · weekly · monthly'},
+ drill:{cls:'Drilling',about:'A crawler-mounted drill rig that bores blast holes and foundation holes in rock. Used where the ground is too hard to dig, from quarries to hill-road cutting.',uses:['Quarry blast holes','Rock cutting for roads','Foundation drilling','Mining benches'],hire:'Project-based'},
+ tan:{cls:'Excavation',about:'A large tracked excavator in the 35 tonne class for heavy, high-volume digging. It moves big quantities of earth and rock quickly with a large bucket.',uses:['Mass excavation','Mining and quarry work','Large basements','Canal and river works','Heavy loading'],hire:'Weekly · monthly'},
+ mobilecrane:{cls:'Lifting',about:'A crane on a road-going truck chassis with a long lattice boom. It drives to the site, sets up on outriggers and makes heavy lifts without needing a separate transport.',uses:['Steel erection','Lifting precast elements','Plant and machinery installation','Industrial shutdowns','Unloading heavy cargo'],hire:'Hourly · daily'},
+ towercrane:{cls:'Lifting',about:'A fixed crane that rises with the building, lifting steel, formwork and materials to every floor of a high-rise. Rented for the duration of the structure work.',uses:['High-rise construction','Large residential towers','Commercial projects','Formwork and rebar lifting'],hire:'Monthly'},
+ sino:{cls:'Excavation',about:'A mid-size hydraulic excavator that handles most everyday digging and loading. A dependable all-rounder for contractors who need steady output on a range of jobs.',uses:['Foundation digging','Trenching','Loading tippers','Site levelling','Pond and drain digging'],hire:'Daily · weekly · monthly'},
+ mini:{cls:'Compact excavation',about:'A compact tracked excavator with a dozer blade that fits through gates, lanes and tight city plots where a big machine cannot reach, while still digging properly.',uses:['Urban plots and lanes','Utility and cable trenches','Landscaping','Interior demolition','Small foundations'],hire:'Hourly · daily · weekly'},
+ skid:{cls:'Compact loading',about:'A small, very manoeuvrable loader that turns on the spot. With different attachments it loads, sweeps, levels and moves material in tight spaces.',uses:['Material handling','Site clean-up','Levelling and grading','Warehouse and factory work','Landscaping'],hire:'Hourly · daily · weekly'},
+ grader:{cls:'Road building',about:'A long machine with an adjustable blade under its belly that cuts and spreads material to a precise level and slope. Essential for road building and large flat surfaces.',uses:['Road construction','Road maintenance','Site levelling','Drainage slopes','Industrial yards and plots'],hire:'Daily · monthly'}
+};
+const det=$('detail');let lastY=0;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDetail(i){const m=M[i],d=D[m.img]||{cls:'Machine',about:'',uses:[],hire:'On request'};
+ $('dcrumb').textContent='Fleet / '+m.nm;$('dclass').textContent=d.cls;$('dname').textContent=m.nm;
+ $('dtag').textContent=m.tg.replace(/<br>/g,' ');$('dabout').textContent=d.about;$('dprice').textContent=m.pr;
+ const img=$('dimg');img.src=IMG[m.img];img.alt=m.nm;
+ $('dfacts').innerHTML=[['Operator','Included'],['Hire',esc(d.hire)],['Delivery','Across India'],['Pricing','One all-in quote']].map(f=>`<div class="dfact"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
+ $('duses').innerHTML=d.uses.map(u=>`<li>${esc(u)}</li>`).join('');
+ $('dmore').innerHTML=[1,2,3].map(k=>{const o=M[(i+k)%n];return `<a href="#m-${slug(o)}"><img src="${IMG[o.img]}" alt="${esc(o.nm)}"><div><span>${esc(o.nm)}</span><small>${esc(o.pr)}</small></div></a>`}).join('');
+ $('dquote').onclick=()=>{$('qm').selectedIndex=i;closeDetail(true)};
+ if(!det.classList.contains('open')){lastY=scrollY;det.classList.add('open');det.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+ det.scrollTo({top:0,behavior:'instant'});
+ /* restart entrance animation */
+ det.classList.remove('open');void det.offsetWidth;det.classList.add('open');
+ document.title=m.nm+' — Vahan Connect';setTimeout(()=>$('dback').focus({preventScroll:true}),50)}
+function closeDetail(toQuote){if(!det.classList.contains('open'))return;det.classList.remove('open');det.setAttribute('aria-hidden','true');document.body.classList.remove('lock');document.title='Vahan Connect — Heavy Equipment';
+ if(location.hash.startsWith('#m-'))history.replaceState(null,'',toQuote?'#quote':'#fleet');
+ if(toQuote)$('quote').scrollIntoView({behavior:'smooth'});else scrollTo({top:lastY,behavior:'instant'})}
+function route(){const h=location.hash;if(h.startsWith('#m-')){const i=M.findIndex(m=>'#m-'+slug(m)===h);if(i>=0){openDetail(i);if(Math.round(tgt)%n!==i){tgt=i;p=i}return}}closeDetail(false)}
+addEventListener('hashchange',route);
+$('dback').onclick=()=>{if(history.length>1&&document.referrer!==undefined&&location.hash.startsWith('#m-'))history.replaceState(null,'','#fleet');closeDetail(false)};
+$('dall').onclick=e=>{e.preventDefault();history.replaceState(null,'','#fleet');closeDetail(false);$('fleet').scrollIntoView({behavior:'instant'})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&det.classList.contains('open'))$('dback').click()});
+route();
 render();requestAnimationFrame(tick);
 }
 </script>
