@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vahan Connect — Heavy Equipment</title>
+<title>Vahan Konnect — Heavy Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -190,13 +190,15 @@ body.lock{overflow:hidden}
 .dmore span{font:400 22px var(--serif)}.dmore small{display:block;font:11px var(--mono);color:var(--mut);margin-top:2px}
 @media(max-width:900px){.dhero{grid-template-columns:minmax(0,1fr);min-height:0}.dpic{order:-1;min-height:240px}.dfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.dsteps,.dmore{grid-template-columns:minmax(0,1fr)}.dmore a{grid-template-rows:120px auto}.dmore img{height:120px}.crumb{display:none}}
 @media (prefers-reduced-motion:reduce){.detail,.detail.open{transition:none}.detail.open .dpic img,.detail.open .dtext>*{animation:none}}
+
+.hint{left:auto!important;right:calc(max(5vw,20px) + 124px);bottom:calc(9% - 4px)!important;transform:none!important;grid-auto-flow:column;align-items:center;gap:12px!important}.hint i{height:1px!important;width:42px}.hint i::after{width:40%!important;height:1px!important;top:0!important;left:-40%;animation:dropx 1.8s cubic-bezier(.6,0,.3,1) infinite!important}@keyframes dropx{to{left:100%}}
 </style>
 </head>
 <body>
 <header>
- <a class="logo" href="#home" aria-label="Vahan Connect home">
+ <a class="logo" href="#home" aria-label="Vahan Konnect home">
   <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#141414"/><path d="M6 8l4.5 11h2L17 8h-2.6l-3 7.6L8.6 8z M17.5 15.5h3v3.5h-3z" fill="#e3a21a"/></svg>
-  Vahan Connect
+  Vahan Konnect
  </a>
  <nav class="mid"><a href="#fleet" class="on">Fleet</a><a href="#fleet">Rent</a><a href="#quote">Operators</a><a href="#quote">Contact</a></nav>
  <div class="pills"><a href="#quote" class="ghost">List a machine</a><a class="btn" href="#quote">Get a quote</a></div>
@@ -292,7 +294,7 @@ body.lock{overflow:hidden}
  <div class="dsec"><h3>More machines</h3><div class="dmore" id="dmore"></div></div>
 </section>
 <footer>
- <span>© 2026 Vahan Connect</span>
+ <span>© 2026 Vahan Konnect</span>
  <span>Cranes · Excavators · Backhoe loaders · Forklifts · Access platforms</span>
 </footer>
 
@@ -314,7 +316,7 @@ const IMG={grader:'data:image/webp;base64,UklGRnC3AABXRUJQVlA4WAoAAAAQAAAAbwIAMQ
 const n=M.length,$=id=>document.getElementById(id);
 const track=$('track'),wms=$('wms'),info=$('info'),prog=$('prog'),stage=document.querySelector('.stage');
 track.innerHTML=M.map(m=>`<div class="slide" aria-hidden="true"><img src="${IMG[m.img]}" alt="${m.nm}" draggable="false" decoding="async"></div>`).join('');
-wms.innerHTML=`<div class="wm" aria-hidden="true">VAHAN<br>CONNECT</div>`;
+wms.innerHTML=`<div class="wm" aria-hidden="true">VAHAN<br>KONNECT</div>`;
 prog.innerHTML=M.map((m,i)=>`<button aria-label="Show ${m.nm}"><span><i></i></span></button>`).join('');
 $('qm').innerHTML=M.map(m=>`<option>${m.nm}</option>`).join('')+'<option>Something else</option>';
 const slides=[...track.children],marks=[...wms.children],bars=[...prog.querySelectorAll('i')];
@@ -380,7 +382,7 @@ addEventListener('scroll',curCheck,{passive:true});
 (function follow(){qx+=(mx-qx)*.18;qy+=(my-qy)*.18;cur.style.transform=`translate3d(${qx}px,${qy}px,0)`;requestAnimationFrame(follow)})();
 
 const t=new Date();$('qd').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-$('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Connect team.`});
+$('qf').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`Thanks — this demo form isn't connected yet. Your ${$('qm').value} request for ${$('ql').value} would go to the Vahan Konnect team.`});
 
 
 /* ---------- machine detail pages ---------- */
@@ -411,8 +413,8 @@ function openDetail(i){const m=M[i],d=D[m.img]||{cls:'Machine',about:'',uses:[],
  det.scrollTo({top:0,behavior:'instant'});
  /* restart entrance animation */
  det.classList.remove('open');void det.offsetWidth;det.classList.add('open');
- document.title=m.nm+' — Vahan Connect';setTimeout(()=>$('dback').focus({preventScroll:true}),50)}
-function closeDetail(toQuote){if(!det.classList.contains('open'))return;det.classList.remove('open');det.setAttribute('aria-hidden','true');document.body.classList.remove('lock');document.title='Vahan Connect — Heavy Equipment';
+ document.title=m.nm+' — Vahan Konnect';setTimeout(()=>$('dback').focus({preventScroll:true}),50)}
+function closeDetail(toQuote){if(!det.classList.contains('open'))return;det.classList.remove('open');det.setAttribute('aria-hidden','true');document.body.classList.remove('lock');document.title='Vahan Konnect — Heavy Equipment';
  if(location.hash.startsWith('#m-'))history.replaceState(null,'',toQuote?'#quote':'#fleet');
  if(toQuote)$('quote').scrollIntoView({behavior:'smooth'});else scrollTo({top:lastY,behavior:'instant'})}
 function route(){const h=location.hash;if(h.startsWith('#m-')){const i=M.findIndex(m=>'#m-'+slug(m)===h);if(i>=0){openDetail(i);if(Math.round(tgt)%n!==i){tgt=i;p=i}return}}closeDetail(false)}
